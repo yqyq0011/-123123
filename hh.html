@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطبخ التغذية - Loving Home Hotel</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --pink: #ff1493;
+            --dark-card: #121212;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            direction: rtl;
+            background: #0a0a0a;
+            color: white;
+            margin: 0;
+            display: flex;
+            transition: 0.3s; /* لانسيابية التغييرات */
+        }
+
+        /* السايد بار الموحد */
+        .sidebar {
+            width: 180px;
+            background: rgba(0, 0, 0, 0.95);
+            padding: 10px;
+            position: fixed;
+            height: 100vh;
+            border-left: 2px solid var(--pink);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+        }
+
+        /* شريط أدوات التسهيل في الأعلى */
+        .accessibility-top {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #333;
+            margin-bottom: 10px;
+        }
+
+        .tool-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #444;
+            color: white;
+            padding: 6px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.75em;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .tool-btn:hover {
+            background: var(--pink);
+            border-color: var(--pink);
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 12px 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        .sidebar a:hover {
+            color: var(--pink);
+            background: rgba(255, 20, 147, 0.1);
+        }
+
+        /* تمييز الصفحة الحالية */
+        .active-link {
+            border-right: 4px solid var(--pink);
+            background: rgba(255, 20, 147, 0.1);
+            color: var(--pink) !important;
+        }
+
+        .container {
+            flex: 1;
+            margin-right: 180px; 
+            padding: 40px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        header h1 {
+            font-size: 2.8em;
+            color: var(--pink);
+            text-shadow: 0 0 15px rgba(255, 20, 147, 0.4);
+        }
+
+        .nutrition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .menu-card {
+            background: var(--dark-card);
+            border-radius: 25px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-card:hover {
+            border-color: var(--pink);
+            transform: translateY(-10px);
+        }
+
+        .menu-card i {
+            font-size: 2.5em;
+            color: var(--pink);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .menu-card h3 {
+            color: #fff;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--pink);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .menu-card p {
+            color: #bbb;
+            line-height: 1.8;
+            font-size: 1em;
+        }
+
+        .tag {
+            position: absolute;
+            top: 20px;
+            left: -35px;
+            background: var(--pink);
+            color: white;
+            padding: 5px 45px;
+            font-size: 0.75em;
+            transform: rotate(-45deg);
+            font-weight: bold;
+        }
+
+        /* وضع التباين العالي */
+        .high-contrast { background: black !important; color: yellow !important; }
+        .high-contrast .menu-card { border-color: yellow; background: #000; }
+        .high-contrast h1, .high-contrast h3 { color: yellow; }
+
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="accessibility-top">
+            <button class="tool-btn" onclick="changeFont(2)">➕ تكبير الخط</button>
+            <button class="tool-btn" onclick="changeFont(-2)">➖ تصغير الخط</button>
+            <button class="tool-btn" onclick="toggleContrast()">🌗 تباين</button>
+        </div>
+
+         <div class="nav-links">
+        <a href="index.html">🏠 الرئيسية</a>
+        <a href="nn.html">🛌 الأنشطة والتدليل</a>
+        <a href="hh.html">🍱 المطبخ</a>
+        <a href="qq.html">🎯 رؤيتنا</a>
+        <a href="xx.html">✨ كلمات ملهمة</a>
+        <a href="dd.html">📰 المجلة</a>
+        <a href="cc.html">📸 الصور</a>
+         <a href="tt.html">📞 اتصل بنا </a>
+        <a href="bb.html">🌟 التقييم</a>
+    </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>🍱 مطبخ التغذية والوجبات</h1>
+            <p>نهتم بتقديم أرقى الوجبات الصحية لأليفك المدلل</p>
+        </header>
+
+        <div class="nutrition-grid">
+            <div class="menu-card">
+                <div class="tag">صحي</div>
+                <i class="fas fa-seedling"></i>
+                <h3>الوجبة المتكاملة</h3>
+                <p>نعتمد في فندقنا على توازن دقيق بين البروتينات الطازجة والكربوهيدرات الذكية.</p>
+            </div>
+
+            <div class="menu-card">
+                <div class="tag">ممنوع</div>
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3>الجودة أولاً</h3>
+                <p>نبتعد تماماً عن الإضافات الصناعية لضمان صحة مثالية وفراء لامع.</p>
+            </div>
+
+            <div class="menu-card">
+                <div class="tag">أساسي</div>
+                <i class="fas fa-tint"></i>
+                <h3>مياه مفلترة</h3>
+                <p>مياه نقية ومتجددة باستمرار لضمان نشاط أليفك طوال اليوم.</p>
+            </div>
+
+            <div class="menu-card">
+                <div class="tag">نصيحة</div>
+                <i class="fas fa-apple-alt"></i>
+                <h3>مكافآت طبيعية</h3>
+                <p>تشكيلة من الفواكه الطازجة كالفراولة والتفاح لإسعاد ضيفنا الصغير.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let zoom = 100;
+        function changeFont(v) {
+            zoom += v;
+            document.body.style.fontSize = zoom + "%";
+        }
+        function toggleContrast() {
+            document.body.classList.toggle('high-contrast');
+        }
+    </script>
+
+</body>
+</html>

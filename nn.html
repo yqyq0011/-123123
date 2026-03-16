@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأنشطة والتدليل - Loving Home Hotel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --main-pink: #ff1493;
+            --hover-pink: #ff69b4;
+            --dark-bg: #0a0a0a;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            direction: rtl;
+            text-align: right;
+            background: radial-gradient(circle at center, #1a1a1a, #000000); 
+            color: white;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            transition: 0.3s;
+        }
+
+        /* القائمة الجانبية الموحدة */
+        .sidebar {
+            width: 180px;
+            background: rgba(0, 0, 0, 0.95);
+            padding: 10px;
+            position: fixed;
+            height: 100vh;
+            border-left: 2px solid var(--main-pink);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+        }
+
+        /* شريط أدوات التسهيل في الأعلى */
+        .accessibility-top {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #333;
+            margin-bottom: 10px;
+        }
+
+        .tool-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #444;
+            color: white;
+            padding: 6px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.75em;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .tool-btn:hover {
+            background: var(--main-pink);
+            border-color: var(--main-pink);
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 12px 10px;
+            font-size: 0.95em;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+            border-radius: 8px;
+            margin-bottom: 5px;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255, 20, 147, 0.1);
+            color: var(--main-pink);
+        }
+
+        .active-link {
+            border-right: 4px solid var(--main-pink);
+            background: rgba(255, 20, 147, 0.1);
+            color: var(--main-pink) !important;
+        }
+
+        .container {
+            flex: 1;
+            padding: 40px;
+            margin-right: 180px;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            font-size: 2.5em;
+            font-weight: bold;
+            color: var(--main-pink);
+            text-shadow: 0 0 15px rgba(255, 20, 147, 0.4);
+        }
+
+        .content {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 20, 147, 0.2);
+        }
+
+        h2 { color: white; margin-bottom: 25px; font-size: 1.5em; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            background-color: var(--main-pink);
+            color: white;
+        }
+
+        td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        tr:hover td {
+            background: rgba(255, 20, 147, 0.1);
+        }
+
+        .icon-box {
+            font-size: 1.8em;
+            color: var(--main-pink);
+            margin-bottom: 5px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: right;
+            display: inline-block;
+        }
+
+        ul li::before {
+            content: "🐾 ";
+            color: var(--main-pink);
+        }
+
+        /* وضع التباين العالي */
+        .high-contrast { background: black !important; color: yellow !important; }
+        .high-contrast header, .high-contrast h2 { color: yellow !important; }
+        .high-contrast th { background-color: yellow !important; color: black !important; }
+        .high-contrast .icon-box { color: yellow !important; }
+
+    </style>
+</head>
+<body>
+
+ <div class="sidebar">
+    <div class="accessibility-top">
+        <button class="tool-btn" onclick="changeFont(2)">➕ تكبير الخط</button>
+        <button class="tool-btn" onclick="changeFont(-2)">➖ تصغير الخط</button>
+        <button class="tool-btn" onclick="toggleContrast()">🌗 تباين</button>
+    </div>
+
+       <div class="nav-links">
+        <a href="index.html">🏠 الرئيسية</a>
+        <a href="nn.html">🛌 الأنشطة والتدليل</a>
+        <a href="hh.html">🍱 المطبخ</a>
+        <a href="qq.html">🎯 رؤيتنا</a>
+        <a href="xx.html">✨ كلمات ملهمة</a>
+        <a href="dd.html">📰 المجلة</a>
+        <a href="cc.html">📸 الصور</a>
+         <a href="tt.html">📞 اتصل بنا </a>
+        <a href="bb.html">🌟 التقييم</a>
+    </div>
+</div>
+
+    <div class="container">
+        <header>🐶 دليل الأنشطة والتدليل اليومي</header>
+
+        <div class="content">
+            <h2>✨ كيف نقضي يومنا مع أليفك؟</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>النشاط</th>
+                        <th>ماذا نقدم؟</th>
+                        <th>الفائدة لأليفك</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <i class="fas fa-paw icon-box"></i><br>
+                            <b>وقت اللعب</b>
+                        </td>
+                        <td>
+                            <ul>
+                                <li>مساحات واسعة</li>
+                                <li>ألعاب ذكاء</li>
+                            </ul>
+                        </td>
+                        <td>تفريغ الطاقة وتعديل المزاج</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <i class="fas fa-soap icon-box"></i><br>
+                            <b>الاستحمام</b>
+                        </td>
+                        <td>
+                            <ul>
+                                <li>شامبو طبيعي</li>
+                                <li>تنشيف وتصفيف</li>
+                            </ul>
+                        </td>
+                        <td>نظافة تامة وفراء لامع</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <i class="fas fa-moon icon-box"></i><br>
+                            <b>الاسترخاء</b>
+                        </td>
+                        <td>
+                            <ul>
+                                <li>أسرة طبية مريحة</li>
+                                <li>موسيقى هادئة</li>
+                            </ul>
+                        </td>
+                        <td>نوم عميق وتقليل التوتر</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let zoom = 100;
+        function changeFont(v) {
+            zoom += v;
+            document.body.style.fontSize = zoom + "%";
+        }
+        function toggleContrast() {
+            document.body.classList.toggle('high-contrast');
+        }
+    </script>
+
+</body>
+</html>

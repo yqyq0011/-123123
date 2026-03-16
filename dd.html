@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مجلة Loving Home - مقالات تهم أليفك</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --pink: #ff1493;
+            --hover-pink: #ff69b4;
+            --dark: #0a0a0a;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            direction: rtl;
+            background: radial-gradient(circle at center, #1a1a1a, #000);
+            color: white;
+            margin: 0;
+            display: flex;
+            transition: 0.3s;
+            overflow-x: hidden;
+        }
+
+        /* --- تأثير ذيل الماوس الملون --- */
+        .cursor-particle {
+            position: fixed;
+            top: 0; left: 0;
+            width: 10px; height: 10px;
+            background: var(--pink);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99999;
+            transition: transform 0.1s linear, opacity 0.5s ease-out;
+            box-shadow: 0 0 10px var(--pink);
+        }
+
+        /* السايد بار الموحد */
+        .sidebar {
+            width: 200px;
+            background: rgba(0, 0, 0, 0.95);
+            padding: 15px;
+            position: fixed;
+            right: 0;
+            height: 100vh;
+            border-left: 2px solid var(--pink);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+        }
+
+        .accessibility-top {
+            display: flex; flex-direction: column; gap: 8px;
+            padding-bottom: 15px; border-bottom: 1px solid #333; margin-bottom: 15px;
+        }
+
+        .tool-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #444; color: white; padding: 8px;
+            border-radius: 8px; cursor: pointer; font-family: 'Cairo', sans-serif;
+            font-size: 0.8em; transition: 0.3s; text-align: center;
+        }
+
+        .tool-btn:hover { background: var(--pink); transform: scale(1.05); }
+
+        .nav-links a {
+            display: block; color: white; padding: 12px 10px;
+            text-decoration: none; font-weight: bold; transition: 0.4s;
+            border-radius: 10px; margin-bottom: 5px; font-size: 0.95em;
+        }
+
+        .nav-links a:hover { 
+            background: rgba(255, 20, 147, 0.2); 
+            color: var(--pink); 
+            padding-right: 20px;
+        }
+
+        .active-link { border-right: 4px solid var(--pink); background: rgba(255, 20, 147, 0.1); color: var(--pink) !important; }
+
+        .container { flex: 1; margin-right: 200px; padding: 40px; }
+
+        header { text-align: center; margin-bottom: 50px; animation: fadeInDown 1s ease; }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+        header h1 { font-size: 3.5em; color: var(--pink); text-shadow: 0 0 20px rgba(255, 20, 147, 0.5); margin: 0; }
+
+        /* تصميم المقالات */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+        }
+
+        .article-card {
+            background: #151515;
+            border-radius: 25px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 480px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+        }
+
+        .article-card::before {
+            content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background-size: cover; background-position: center;
+            opacity: 0.4; transition: 0.5s; z-index: 0;
+        }
+
+        /* صور المقالات */
+        .art-1::before { background-image: url('https://images.unsplash.com/photo-1541364983171-a8ba01e95cfc?q=80&w=500'); }
+        .art-2::before { background-image: url('https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?q=80&w=500'); }
+        .art-3::before { background-image: url('https://images.unsplash.com/photo-1583337130417-3346a1be7dee?q=80&w=500'); }
+        .art-4::before { background-image: url('https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?q=80&w=500'); }
+        .art-5::before { background-image: url('https://images.unsplash.com/photo-1530281700549-e82e7bf110d6?q=80&w=500'); }
+
+        .article-card:hover::before { opacity: 0.8; transform: scale(1.1); }
+        .article-card:hover {
+            border-color: var(--pink);
+            box-shadow: 0 15px 40px rgba(255, 20, 147, 0.4);
+            transform: translateY(-15px);
+        }
+
+        .article-content {
+            position: relative; z-index: 1;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 25px; border-radius: 20px;
+            backdrop-filter: blur(8px);
+            border-top: 4px solid var(--pink);
+            transition: 0.4s;
+        }
+
+        .article-content h3 { margin: 0 0 12px 0; color: var(--pink); font-size: 1.5em; }
+
+        .article-content p {
+            font-size: 0.95em; line-height: 1.7;
+            max-height: 70px; overflow: hidden;
+            transition: 0.5s ease-in-out;
+            color: #eee;
+        }
+
+        .article-card:hover .article-content p { max-height: 250px; }
+
+        .read-more {
+            display: inline-block; margin-top: 15px; color: white;
+            font-size: 0.85em; background: var(--pink);
+            padding: 8px 20px; border-radius: 50px;
+            text-decoration: none; transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .read-more:hover { background: white; color: var(--pink); transform: scale(1.1); }
+
+        /* وضع التباين العالي */
+        .high-contrast { background: black !important; color: #ffff00 !important; }
+        .high-contrast .article-content { border-top-color: #ffff00; background: #111; }
+        .high-contrast h1, .high-contrast h3 { color: #ffff00; }
+
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="accessibility-top">
+        <button class="tool-btn" onclick="changeFont(2)">➕ تكبير الخط</button>
+        <button class="tool-btn" onclick="changeFont(-2)">➖ تصغير الخط</button>
+        <button class="tool-btn" onclick="toggleContrast()">🌗 تباين</button>
+    </div>
+
+    <div class="nav-links">
+        <a href="index.html">🏠 الرئيسية</a>
+        <a href="nn.html">🛌 الأنشطة والتدليل</a>
+        <a href="hh.html">🍱 المطبخ</a>
+        <a href="qq.html">🎯 رؤيتنا</a>
+        <a href="xx.html">✨ كلمات ملهمة</a>
+        <a href="dd.html">📰 المجلة</a>
+        <a href="cc.html">📸 الصور</a>
+         <a href="tt.html">📞 اتصل بنا </a>
+        <a href="bb.html">🌟 التقييم</a>
+    </div>
+</div>
+
+<div class="container">
+    <header>
+        <h1>📰 مجلة Loving Home</h1>
+        <p>اكتشفي أسرار السعادة والعناية بصديقك الوفي</p>
+    </header>
+
+    <div class="articles-grid">
+        
+        <div class="article-card art-1">
+            <div class="article-content">
+                <h3>🐕 لغة الجسد</h3>
+                <p>تعلمي كيف تفهمين ما يريد أليفك قوله! حركة الذيل ليست دائماً تعبيراً عن الفرح، أحياناً تكون تركيزاً أو حذراً. اكتشفي معاني نظرات العيون وحركة الأذنين لتواصُل أعمق.</p>
+                <a href="#" class="read-more">اقرأ المزيد</a>
+            </div>
+        </div>
+
+        <div class="article-card art-2">
+            <div class="article-content">
+                <h3>🥗 أسرار التغذية</h3>
+                <p>الوجبات الجاهزة ليست دائماً الخيار الأفضل. في مطبخنا، نعتمد على المكونات الطبيعية والبروتين الصافي لضمان فراء لامع وعظام قوية لضيفنا المدلل.</p>
+                <a href="#" class="read-more">اقرأ المزيد</a>
+            </div>
+        </div>
+
+        <div class="article-card art-3">
+            <div class="article-content">
+                <h3>🧘 فن الاسترخاء</h3>
+                <p>التوتر عند الكلاب حقيقة! جلسات التدليك والموسيقى الهادئة تساعدهم على التخلص من قلق الانفصال وتجعل إقامتهم في الفندق تجربة استجمام حقيقية.</p>
+                <a href="#" class="read-more">اقرأ المزيد</a>
+            </div>
+        </div>
+
+        <div class="article-card art-4">
+            <div class="article-content">
+                <h3>🎾 أهمية اللعب التفاعلي</h3>
+                <p>اللعب ليس للتسلية فقط، بل هو تمرين للعقل والجسم. الألعاب التي تعتمد على البحث عن المكافآت تزيد من ذكاء الكلب وتقلل من سلوكيات التخريب الناتجة عن الملل.</p>
+                <a href="#" class="read-more">اقرأ المزيد</a>
+            </div>
+        </div>
+
+        <div class="article-card art-5">
+            <div class="article-content">
+                <h3>🛁 روتين النظافة</h3>
+                <p>الاستحمام الدوري ليس كافياً. تقليم الأظافر، تنظيف الأذنين، والعناية بالأسنان هي الركائز الأساسية لصحة أليفك. تعرفي على أفضل الأدوات المنزلية للعناية اليومية.</p>
+                <a href="#" class="read-more">اقرأ المزيد</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    let zoom = 100;
+    function changeFont(v) {
+        zoom += v;
+        document.body.style.fontSize = zoom + "%";
+    }
+    function toggleContrast() {
+        document.body.classList.toggle('high-contrast');
+    }
+
+    // --- كود حركة الماوس الملونة ---
+    document.addEventListener('mousemove', function(e) {
+        const particle = document.createElement('div');
+        particle.className = 'cursor-particle';
+        document.body.appendChild(particle);
+
+        particle.style.left = e.clientX + 'px';
+        particle.style.top = e.clientY + 'px';
+
+        const size = Math.random() * 12 + 4 + 'px';
+        particle.style.width = size;
+        particle.style.height = size;
+
+        const colors = ['#ff1493', '#ff69b4', '#ffffff'];
+        particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+        setTimeout(() => {
+            particle.style.opacity = '0';
+            particle.style.transform = `translate(${Math.random() * 40 - 20}px, ${Math.random() * 40 - 20}px) scale(0)`;
+            setTimeout(() => { particle.remove(); }, 500);
+        }, 10);
+    });
+</script>
+
+</body>
+</html>

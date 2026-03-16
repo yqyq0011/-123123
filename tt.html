@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل معنا - Loving Home Hotel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap">
+    <style>
+        :root {
+            --main-pink: #ff1493;
+            --hover-pink: #ff69b4;
+            --dark-bg: #0a0a0a;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            direction: rtl;
+            text-align: right;
+            background: radial-gradient(circle at center, #1a1a1a, #000000); 
+            color: white;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- تأثير ذيل الماوس الملون --- */
+        .cursor-particle {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 8px;
+            background: var(--main-pink);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99999;
+            transition: transform 0.1s linear, opacity 0.5s ease-out;
+            box-shadow: 0 0 10px var(--main-pink);
+        }
+
+        /* السايد بار */
+        .sidebar {
+            width: 200px;
+            background: rgba(0, 0, 0, 0.95);
+            padding: 15px;
+            position: fixed;
+            right: 0; /* التثبيت لليمين لأن الموقع عربي */
+            height: 100vh;
+            border-left: 2px solid var(--main-pink);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+        }
+
+        .accessibility-top {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #333;
+            margin-bottom: 15px;
+        }
+
+        .tool-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #444;
+            color: white;
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.8em;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .tool-btn:hover { 
+            background: var(--main-pink); 
+            transform: scale(1.05);
+            box-shadow: 0 0 15px var(--main-pink);
+        }
+
+        .nav-links a {
+            display: block;
+            color: white;
+            padding: 12px;
+            font-size: 0.95em;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.4s;
+            border-radius: 10px;
+            margin-bottom: 5px;
+        }
+
+        .nav-links a:hover { 
+            background: rgba(255, 20, 147, 0.2); 
+            color: var(--main-pink);
+            padding-right: 20px; /* حركة بسيطة لليمين */
+            transform: scale(1.05);
+        }
+
+        .active-link { 
+            border-right: 4px solid var(--main-pink); 
+            background: rgba(255, 20, 147, 0.15); 
+            color: var(--main-pink) !important; 
+        }
+
+        /* المحتوى الرئيسي */
+        .main-content {
+            flex: 1;
+            margin-right: 200px; /* لترك مساحة للسايد بار */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .contact-container {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 30px;
+            border-right: 8px solid var(--main-pink);
+            box-shadow: 0px 20px 50px rgba(0, 0, 0, 0.6);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 { 
+            color: var(--main-pink); 
+            text-shadow: 0 0 15px rgba(255, 20, 147, 0.4); 
+            font-size: 2em;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin: 12px 0;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid #444;
+            border-radius: 12px;
+            color: white;
+            font-family: 'Cairo', sans-serif;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: var(--main-pink);
+            background: rgba(255, 20, 147, 0.05);
+            outline: none;
+            box-shadow: 0 0 10px rgba(255, 20, 147, 0.2);
+        }
+
+        .contact-form button {
+            background: var(--main-pink);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: 0.4s;
+            margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.3);
+        }
+
+        .contact-form button:hover {
+            background: var(--hover-pink);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px var(--main-pink);
+        }
+
+        /* أيقونات السوشيال ميديا */
+        .social-box {
+            margin-top: 35px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .social-box a { 
+            font-size: 2.8em; 
+            color: white; 
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+        }
+
+        .social-box a:hover { transform: scale(1.3) rotate(10deg); }
+        .fa-facebook:hover { color: #1877F2; filter: drop-shadow(0 0 10px #1877F2); }
+        .fa-instagram:hover { color: #E4405F; filter: drop-shadow(0 0 10px #E4405F); }
+        .fa-whatsapp:hover { color: #25D366; filter: drop-shadow(0 0 10px #25D366); }
+
+        .high-contrast { background: black !important; color: #ffff00 !important; }
+        .high-contrast .contact-container { border-color: #ffff00; background: #111; }
+        .high-contrast .tool-btn, .high-contrast .nav-links a { color: #ffff00; border-color: #ffff00; }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="accessibility-top">
+        <button class="tool-btn" onclick="changeFont(2)">➕ تكبير الخط</button>
+        <button class="tool-btn" onclick="changeFont(-2)">➖ تصغير الخط</button>
+        <button class="tool-btn" onclick="toggleContrast()">🌗 تباين</button>
+    </div>
+
+    <div class="nav-links">
+        <a href="index.html">🏠 الرئيسية</a>
+        <a href="nn.html">🛌 الأنشطة والتدليل</a>
+        <a href="hh.html">🍱 المطبخ</a>
+        <a href="qq.html">🎯 رؤيتنا</a>
+        <a href="xx.html">✨ كلمات ملهمة</a>
+        <a href="dd.html">📰 المجلة</a>
+        <a href="cc.html">📸 الصور</a>
+         <a href="tt.html">📞 اتصل بنا </a>
+        <a href="bb.html">🌟 التقييم</a>
+    </div>
+</div>
+
+<div class="main-content">
+    <div class="contact-container">
+        <h2>🐾 تواصل معنا</h2>
+        <p>يسعدنا دائماً استقبال استفساراتكم</p>
+
+        <form class="contact-form" onsubmit="event.preventDefault(); showSuccess();">
+            <input type="text" placeholder="الاسم الكامل" required>
+            <input type="email" placeholder="البريد الإلكتروني" required>
+            <textarea placeholder="كيف يمكننا مساعدتكِ وأليفكِ؟" rows="4" required></textarea>
+            <button type="submit">🚀 إرسال الآن</button>
+        </form>
+
+        <div class="social-box">
+            <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- كود تكبير وتصغير الخط ---
+    let zoom = 100;
+    function changeFont(v) {
+        zoom += v;
+        document.body.style.fontSize = zoom + "%";
+    }
+
+    // --- كود التباين العالي ---
+    function toggleContrast() {
+        document.body.classList.toggle('high-contrast');
+    }
+
+    // --- رسالة نجاح مخصصة ---
+    function showSuccess() {
+        alert('✨ تم الإرسال بنجاح! شكراً لتواصلكِ مع Loving Home Hotel.');
+    }
+
+    // --- كود حركة الماوس السحرية (الذيل الوردي) ---
+    document.addEventListener('mousemove', function(e) {
+        const particle = document.createElement('div');
+        particle.className = 'cursor-particle';
+        document.body.appendChild(particle);
+
+        particle.style.left = e.clientX + 'px';
+        particle.style.top = e.clientY + 'px';
+
+        const size = Math.random() * 10 + 4 + 'px';
+        particle.style.width = size;
+        particle.style.height = size;
+
+        const colors = ['#ff1493', '#ff69b4', '#ffffff'];
+        particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+        setTimeout(() => {
+            particle.style.opacity = '0';
+            particle.style.transform = `translate(${Math.random() * 40 - 20}px, ${Math.random() * 40 - 20}px) scale(0)`;
+            setTimeout(() => { particle.remove(); }, 500);
+        }, 10);
+    });
+</script>
+
+</body>
+</html>

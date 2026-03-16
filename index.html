@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐾 Loving Home Hotel 🐾</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap">
+    <style>
+        :root {
+            --main-pink: #ff1493;
+            --hover-pink: #ff69b4;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            direction: rtl;
+            text-align: right;
+            background: radial-gradient(circle at center, #1a1a1a, #000000); 
+            color: #ffffff;
+            margin: 0;
+            overflow-x: hidden;
+            top: 0 !important;
+            user-select: none;
+        }
+
+        /* --- تأثير الذيل الملون للمؤشر --- */
+        .cursor-particle {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 10px;
+            height: 10px;
+            background: var(--main-pink);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99999;
+            transition: transform 0.1s linear, opacity 0.5s ease-out;
+            box-shadow: 0 0 10px var(--main-pink), 0 0 20px var(--hover-pink);
+        }
+
+        /* --- حركة الروابط اللي بالصورة (Navigation Links) --- */
+        .nav-links a {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+            display: inline-block;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            transform: translateY(-10px) scale(1.1); /* ترتفع لفوق وتكبر شوي */
+            color: var(--main-pink) !important;
+            text-shadow: 0 0 20px var(--main-pink), 0 0 40px var(--hover-pink) !important;
+            filter: drop-shadow(0 0 5px white);
+        }
+
+        /* إضافة خط متوهج تحت الرابط عند التأشير */
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 5px;
+            left: 50%;
+            background: var(--main-pink);
+            transition: all 0.3s;
+            box-shadow: 0 0 10px var(--main-pink);
+        }
+
+        .nav-links a:hover::after {
+            width: 80%;
+            left: 10%;
+        }
+
+        /* باقي التنسيقات الأصلية بدون أي حذف */
+        .goog-te-banner-frame.skiptranslate { display: none !important; }
+        .skiptranslate > iframe { display: none !important; }
+
+        .splash-screen {
+            position: fixed;
+            width: 100%;
+            height: 100vh;
+            background: black;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 1s ease, visibility 1s;
+        }
+
+        .splash-screen img {
+            width: 350px; 
+            filter: drop-shadow(0px 0px 30px var(--main-pink));
+            animation: bounce 2s infinite;
+        }
+
+        .loading-text {
+            color: white;
+            margin-top: 20px;
+            font-size: 1.5em;
+            text-shadow: 0 0 10px var(--main-pink);
+        }
+
+        .dots::after { content: ''; animation: dots 1.5s infinite; }
+        @keyframes dots { 0% { content: ''; } 33% { content: '.'; } 66% { content: '..'; } 100% { content: '...'; } }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+        .controls {
+            position: fixed;
+            top: 50%;
+            left: 20px;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid var(--main-pink);
+            padding: 20px 10px;
+            border-radius: 50px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 9999;
+            box-shadow: 0px 0px 20px var(--main-pink);
+            align-items: center;
+        }
+
+        .controls button {
+            background: #222;
+            border: 1px solid var(--main-pink);
+            color: var(--main-pink);
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .controls button:hover { background: var(--main-pink); color: white; transform: scale(1.15); }
+
+        #google_translate_element {
+            background: #222;
+            border: 1px solid var(--main-pink);
+            border-radius: 10px;
+            padding: 2px;
+            width: auto;
+            max-width: 120px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+        .goog-te-gadget-simple { background-color: transparent !important; border: none !important; }
+        .goog-te-gadget-simple span { color: white !important; font-size: 12px; }
+
+        header { text-align: center; padding: 60px 20px; border-bottom: 4px solid var(--main-pink); background: black; }
+        header img { width: 250px; filter: drop-shadow(0 0 15px var(--main-pink)); }
+
+        .container { max-width: 950px; margin: auto; padding: 20px; }
+
+        .section-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-right: 8px solid var(--main-pink);
+            padding: 30px;
+            margin-bottom: 40px;
+            border-radius: 15px;
+            transition: 0.3s ease;
+        }
+        .section-box:hover { background: rgba(255, 20, 147, 0.1); transform: translateX(-5px); }
+        .section-box h2 { color: var(--main-pink); margin-top: 0; }
+
+        video { 
+            border: 5px solid var(--main-pink); 
+            border-radius: 25px; 
+            width: 100%; 
+            max-width: 800px; 
+            box-shadow: 0 0 30px rgba(255, 20, 147, 0.3);
+        }
+
+        footer { text-align: center; padding: 40px; color: #666; font-size: 0.9em; border-top: 1px solid #222; }
+    </style>
+</head>
+<body onload="startSite()">
+
+    <div id="splash" class="splash-screen">
+        <img src="sh3 (3).png" alt="Loving Home Logo">
+        <div class="loading-text">الموقع الأفضل لكلبك<span class="dots"></span></div>
+    </div>
+
+    <div class="controls">
+        <button onclick="increaseFont()">➕</button>
+        <button onclick="decreaseFont()">➖</button>
+        <button onclick="playMusic()">🎵</button>
+        <button onclick="pauseMusic()">⏹️</button>
+        <div id="google_translate_element"></div>
+    </div>
+
+    <header>
+        <img src="sh3 (3).png" alt="Logo">
+        <h1>Loving Home Hotel 🐾</h1>
+    </header>
+
+   <div class="nav-links" style="text-align: center; padding: 20px; background: rgba(30, 30, 30, 0.8); border-radius: 50px; margin: -30px auto 30px; max-width: 90%; border: 1px solid var(--main-pink);">
+    <a href="index.html" style="text-decoration: none; color: white; padding: 10px 25px; font-weight: bold;">🏠 الرئيسية</a>
+    <a href="nn.html" style="text-decoration: none; color: white; padding: 10px 25px; font-weight: bold;">🛌 الأنشطة والتدليل</a>
+    <a href="hh.html" style="text-decoration: none; color: white; padding: 10px 25px; font-weight: bold;">🍱 المطبخ</a>
+    <a href="qq.html" style="text-decoration: none; color: white; padding: 10px 25px; font-weight: bold;">🎯 رؤيتنا</a>
+    <a href="xx.html" style="text-decoration: none; color: white; padding: 10px 25px; font-weight: bold;">✨ كلمات ملهمة</a>
+    <a href="dd.html" style="text-decoration: none; color: white; padding: 10px 25px; font-weight: bold;">📰 المجلة</a>
+    <a href="cc.html" style="text-decoration: none; color: white; padding: 10px 25px; font-weight: bold;">📸 الصور</a>
+    <a href="tt.html" style="text-decoration: none; color: white; padding: 10px 25px; font-weight: bold;">📞 اتصل بنا</a>
+    <a href="bb.html" style="text-decoration: none; color: white; padding: 10px 25px; font-weight: bold;">🌟 التقييم</a>
+</div>
+    <div class="container">
+        <div class="section-box">
+            <h2>🏠 اطلالة مدخل الفندق</h2>
+            <p>خطوتكم الأولى نحو إقامة مميزة تبدأ من هنا. صممنا هذا المكان ليكون بيتاً ثانياً يمنح أليفكم الأمان والراحة من اللحظة الأولى.</p>
+        </div>
+
+        <div class="section-box">
+            <h2>🛌 وهذه أحد غرف الفندق</h2>
+            <p>"كل تفصيلة في الغرفة صُممت لتلبي احتياجاتك وتمنحه شعوراً بالدفء". نحن نهتم بأدق التفاصيل لضمان نوم عميق وسعادة دائمة.</p>
+        </div>
+
+        <div class="section-box" style="text-align: center;">
+            <h2>🎥 جولة داخل لوفينغ هوم</h2>
+            <video controls poster="sh3 (3).png"><source src="VVV.mp4" type="video/mp4"></video>
+        </div>
+
+        <div class="section-box">
+            <h2>✨ رعاية تليق بأصدقائنا</h2>
+            <p>فريقنا المتخصص يعمل بشغف لتقديم أفضل الخدمات، من الوجبات الصحية إلى ساعات اللعب الممتعة.</p>
+        </div>
+    </div>
+
+    <footer> &copy; 2026 Loving Home Hotel | بكل حب 🐾 </footer>
+
+    <audio id="music" src="asd.mp3"></audio>
+
+    <script>
+        function startSite() {
+            setTimeout(() => {
+                const splash = document.getElementById('splash');
+                splash.style.opacity = '0';
+                setTimeout(() => { splash.style.visibility = 'hidden'; }, 1000);
+            }, 2000);
+        }
+
+        function increaseFont() { 
+            document.querySelectorAll("p, h2, h1, a").forEach(el => { 
+                let s = window.getComputedStyle(el).fontSize; 
+                el.style.fontSize = (parseFloat(s) + 2) + "px"; 
+            }); 
+        }
+        function decreaseFont() { 
+            document.querySelectorAll("p, h2, h1, a").forEach(el => { 
+                let s = window.getComputedStyle(el).fontSize; 
+                if (parseFloat(s) > 12) el.style.fontSize = (parseFloat(s) - 2) + "px"; 
+            }); 
+        }
+
+        const myMusic = document.getElementById("music");
+        function playMusic() { myMusic.play(); }
+        function pauseMusic() { myMusic.pause(); myMusic.currentTime = 0; }
+
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'ar', 
+                includedLanguages: 'ar,en,fr,de,it,es,tr,ja,zh-CN', 
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE, 
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+
+        // --- كود حركة الماوس الملونة المحدث ---
+        document.addEventListener('mousemove', function(e) {
+            const particle = document.createElement('div');
+            particle.className = 'cursor-particle';
+            document.body.appendChild(particle);
+
+            particle.style.left = e.clientX + 'px';
+            particle.style.top = e.clientY + 'px';
+
+            const size = Math.random() * 12 + 4 + 'px';
+            particle.style.width = size;
+            particle.style.height = size;
+
+            const colors = ['#ff1493', '#ff69b4', '#ffffff'];
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+            setTimeout(() => {
+                particle.style.opacity = '0';
+                particle.style.transform = `translate(${Math.random() * 40 - 20}px, ${Math.random() * 40 - 20}px) scale(0)`;
+                setTimeout(() => { particle.remove(); }, 500);
+            }, 10);
+        });
+    </script>
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>

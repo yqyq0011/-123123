@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض الصور - Loving Home Hotel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap">
+    <style>
+        :root {
+            --main-pink: #ff1493;
+            --hover-pink: #ff69b4;
+            --dark-bg: #0a0a0a;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            direction: rtl;
+            text-align: right;
+            background: radial-gradient(circle at center, #1a1a1a, #000000); 
+            color: white;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            transition: 0.3s;
+        }
+
+        /* القائمة الجانبية الموحدة */
+        .sidebar {
+            width: 180px;
+            background: rgba(0, 0, 0, 0.95);
+            padding: 10px;
+            position: fixed;
+            height: 100vh;
+            border-left: 2px solid var(--main-pink);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+        }
+
+        /* شريط أدوات التسهيل في الأعلى */
+        .accessibility-top {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #333;
+            margin-bottom: 10px;
+        }
+
+        .tool-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #444;
+            color: white;
+            padding: 6px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.75em;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .tool-btn:hover {
+            background: var(--main-pink);
+            border-color: var(--main-pink);
+        }
+
+        /* الروابط */
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 12px 10px;
+            font-size: 0.95em;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+            border-radius: 8px;
+            margin-bottom: 5px;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255, 20, 147, 0.1);
+            color: var(--main-pink);
+        }
+
+        .active-link {
+            border-right: 4px solid var(--main-pink);
+            background: rgba(255, 20, 147, 0.1);
+            color: var(--main-pink) !important;
+        }
+
+        .container {
+            flex: 1;
+            padding: 40px;
+            margin-right: 180px; 
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            font-size: 2.5em;
+            font-weight: bold;
+            color: var(--main-pink);
+            text-shadow: 0 0 15px rgba(255, 20, 147, 0.4);
+            margin-bottom: 30px;
+        }
+
+        /* تنسيق المعرض */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            padding: 10px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.4s;
+            background: #000;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+            filter: grayscale(20%);
+        }
+
+        .gallery-item:hover {
+            border-color: var(--main-pink);
+            box-shadow: 0px 0px 25px rgba(255, 20, 147, 0.4);
+            transform: translateY(-10px);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+            filter: grayscale(0%);
+        }
+
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.1em;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .gallery-item:hover .overlay { opacity: 1; }
+
+        /* تباين عالي */
+        .high-contrast { background: black !important; color: yellow !important; }
+        .high-contrast header { color: yellow; }
+        .high-contrast .gallery-item { border-color: yellow; }
+
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="accessibility-top">
+            <button class="tool-btn" onclick="changeFont(2)">➕ تكبير الخط</button>
+            <button class="tool-btn" onclick="changeFont(-2)">➖ تصغير الخط</button>
+            <button class="tool-btn" onclick="toggleContrast()">🌗 تباين</button>
+        </div>
+
+       <div class="nav-links">
+        <a href="index.html">🏠 الرئيسية</a>
+        <a href="nn.html">🛌 الأنشطة والتدليل</a>
+        <a href="hh.html">🍱 المطبخ</a>
+        <a href="qq.html">🎯 رؤيتنا</a>
+        <a href="xx.html">✨ كلمات ملهمة</a>
+        <a href="dd.html">📰 المجلة</a>
+        <a href="cc.html">📸 الصور</a>
+         <a href="tt.html">📞 اتصل بنا </a>
+        <a href="bb.html">🌟 التقييم</a>
+    </div>
+    </div>
+
+    <div class="container">
+        <header>🐾 لحظات السعادة في Loving Home</header>
+
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="A.jpg" alt="كلب سعيد">
+                <div class="overlay">سعادة لا توصف 🐾</div>
+            </div>
+            <div class="gallery-item">
+                <img src="B.jpg" alt="كلب مسترخي">
+                <div class="overlay">وقت الاسترخاء 💤</div>
+            </div>
+            <div class="gallery-item">
+                <img src="C.jpg" alt="كلب نائم">
+                <div class="overlay">نوم هنيء 🌙</div>
+            </div>
+            <div class="gallery-item">
+                <img src="D.jpg" alt="صداقة">
+                <div class="overlay">صداقة وفاء ❤️</div>
+            </div>
+            <div class="gallery-item">
+                <img src="E.jpg" alt="جمال">
+                <div class="overlay">أحلام وردية ✨</div>
+            </div>
+            <div class="gallery-item">
+                <img src="F.jpg" alt="أناقة">
+                <div class="overlay">أناقة وجمال 😎</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let zoom = 100;
+        function changeFont(v) {
+            zoom += v;
+            document.body.style.fontSize = zoom + "%";
+        }
+        function toggleContrast() {
+            document.body.classList.toggle('high-contrast');
+        }
+    </script>
+
+</body>
+</html>
